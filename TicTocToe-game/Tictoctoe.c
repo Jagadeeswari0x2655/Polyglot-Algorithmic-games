@@ -14,13 +14,18 @@ int player_vs_player(char p1Mark, char p2Mark) {
     int count = 1; 
     int pos;
     int win = 0;
-
+    int used[10]={0};
     do {
         // --- Player 1 Turn ---
         print_grid();
         printf("Enter the position for player 1: ");
         scanf("%d", &pos);
-        
+        //----Check if out of bounds or already marked as 1----
+        while (pos < 1 || pos > 9 || used[pos] == 1) {
+            printf("Position already occupied or invalid! Enter another number: ");
+            scanf("%d", &pos);
+        }
+        used[pos] = 1; //----Mark position as used----
         change_grid(pos, p1Mark);
         count++;
         
@@ -39,6 +44,12 @@ int player_vs_player(char p1Mark, char p2Mark) {
         print_grid();
         printf("Enter the position for player 2: ");
         scanf("%d", &pos);
+        //----Check if out of bounds or already marked as 1----
+        while (pos < 1 || pos > 9 || used[pos] == 1) {
+            printf("Position already occupied or invalid! Enter another number: ");
+            scanf("%d", &pos);
+        }
+        used[pos] = 1; //----Mark position as used----
         
         change_grid(pos, p2Mark);
         count++;
