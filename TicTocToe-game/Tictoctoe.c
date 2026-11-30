@@ -8,13 +8,14 @@ char grid[3][3]={
     {'4','5','6'},
     {'7','8','9'}
 };
+int used[10]={0};
 
 //----player vs player function----
 int player_vs_player(char p1Mark, char p2Mark) {
     int count = 1; 
     int pos;
     int win = 0;
-    int used[10]={0};
+   
     do {
         // --- Player 1 Turn ---
         print_grid();
@@ -266,7 +267,14 @@ void start_tictoctoe(void)
         //----print instructions----
         printInstructions(mode, userTurn, p1Mark, p2Mark);
 
-      
+        //----reassign to value----
+        grid[3][3]={
+                {'1','2','3'},
+                {'4','5','6'},
+                {'7','8','9'}
+        };
+        used[10]={0};
+        
         // ----Ask the user if they want to play again----
         printf("\nDo you want to play again? (y/n): ");
         
