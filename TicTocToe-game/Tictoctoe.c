@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <ctype.h>
+#include <stdlib.h>
+#include <time.h>
 #include "../main_runner/game.h" // ----🔍 CRITICAL FIX: Steps out, looks inside main_runner----
 
 //----delcare the gird and used globally in a function----
@@ -10,62 +12,82 @@ char grid[3][3]={
 };
 int used[10]={0};
 
-//----player vs player function----
-int player_vs_player(char p1Mark, char p2Mark) {
+//----play_game function----
+//----mode: 1 = P v P, 2 = P v AI(easy), 3 = P v AI(Medium), 4 = P v AI(Hard)----
+//----firstTurn: 1 = Player 1 (User) goes first, 2 = Player 2 (AI) goes first----
+int play_game(char p1Mark, char p2Mark, int mode, int firstTurn) {
     int count = 1; 
     int pos;
     int win = 0;
+    int currentTurn = firstTurn; // Tracks whose turn it is (1 or 2)
+
+    if (mode != 1) {
+        srand(time(NULL)); 
+    }
    
-    do {
-        // --- Player 1 Turn ---
+    while (count <= 9) {
         print_grid();
-        printf("Enter the position for player 1: ");
-        scanf("%d", &pos);
-        //----Check if out of bounds or already marked as 1----
-        while (pos < 1 || pos > 9 || used[pos] == 1) {
-            printf("Position already occupied or invalid! Enter another number: ");
+
+        if (currentTurn == 1) {
+            //---- Player 1 (User) Turn ----
+            printf("Enter the position for Player 1 (%c): ", p1Mark);
             scanf("%d", &pos);
+            
+            while (pos < 1 || pos > 9 || used[pos] == 1) {
+                printf("Position already occupied or invalid! Enter another number: ");
+                scanf("%d", &pos);
+            }
+            used[pos] = 1;
+            change_grid(pos, p1Mark);
+            
+            win = check_win();
+            if (win) {
+                print_grid();
+                return 1; // ----Player 1 wins----
+            }
+            currentTurn = 2; // ----Switch turn to Player 2 / AI----
+
+        } else {
+            // --- Player 2 OR AI Turn ---
+            if (mode == 1) {
+                printf("Enter the position for Player 2 (%c): ", p2Mark);
+                scanf("%d", &pos);
+                while (pos < 1 || pos > 9 || used[pos] == 1) {
+                    printf("Position already occupied or invalid! Enter another number: ");
+                    scanf("%d", &pos);
+                }
+            } else {
+                if (mode==2){
+                    do {
+                        pos = (rand() % 9) + 1;
+                    } while (used[pos] == 1);
+                    printf("AI (%c) chose position: %d\n", p2Mark, pos);
+                }
+                else if(mode==3){
+                    
+                }else {
+                    
+                }
+            }
+
+            used[pos] = 1;
+            change_grid(pos, p2Mark);
+            
+            win = check_win();
+            if (win) {
+                print_grid();
+                return 2; // ----Player 2 or AI wins----
+            }
+            currentTurn = 1; // ----Switch turn back to Player 1----
         }
-        used[pos] = 1; //----Mark position as used----
-        change_grid(pos, p1Mark);
+
         count++;
-        
-        win = check_win();
-        if (win) {
-            print_grid(); // ----Show winning board----
-            return 1;     // ----Player 1 wins----
-        }
+    }
 
-        // ----Stop if all 9 spaces are filled (Draw)----
-        if (count > 9) {
-            break;
-        }
-
-        // --- Player 2 Turn ---
-        print_grid();
-        printf("Enter the position for player 2: ");
-        scanf("%d", &pos);
-        //----Check if out of bounds or already marked as 1----
-        while (pos < 1 || pos > 9 || used[pos] == 1) {
-            printf("Position already occupied or invalid! Enter another number: ");
-            scanf("%d", &pos);
-        }
-        used[pos] = 1; //----Mark position as used----
-        
-        change_grid(pos, p2Mark);
-        count++;
-        
-        win = check_win();
-        if (win) {
-            print_grid(); // ----Show winning board----
-            return 2;     // ----Player 2 wins----
-        }
-
-    } while (count <= 9);
-
-    print_grid(); // ----Show final draw board----
-    return 0;     // ----Draw----
+    print_grid();
+    return 0; // Draw
 }
+
 
 //----function to change the value in grid----
 void change_grid(int choice,char symbol){
@@ -102,6 +124,7 @@ int check_win(){
     //----no winner yet----
     return 0;  
 }
+
 void print_grid(){
     for(int i=0;i<3;i++){
         for(int j=0;j<3;j++){
