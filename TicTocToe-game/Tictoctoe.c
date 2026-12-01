@@ -131,9 +131,9 @@ void print_grid(){
             if(grid[i][j]=='X'){
                 printf("%s%c%s","\033[1;36m",grid[i][j],"\033[0m");
             }else if(grid[i][j]=='O'){
-                printf("%s%c%s","\033[1;33m,grid[i][j],\033[0m");
+                printf("%s%c%s","\033[1;33m",grid[i][j],"\033[0m");
             }else{
-                printf("%s%c%s","\033[0;37m,grid[i][j],\033[0m");
+                printf("%s%c%s","\033[0;37m",grid[i][j],"\033[0m");
             }
             if (j < 2) printf("|"); // ----Vertical divider between columns----
         }
@@ -290,13 +290,16 @@ void start_tictoctoe(void)
         //----print instructions----
         printInstructions(mode, userTurn, p1Mark, p2Mark);
 
-        //----reassign to value----
-        grid[3][3]={
-                {'1','2','3'},
-                {'4','5','6'},
-                {'7','8','9'}
-        };
-        used[10]={0};
+        //----reset the board for a new game----
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                grid[i][j] = '1' + (i * 3 + j);
+            }
+        }
+        for (int i = 0; i < 10; i++) {
+            used[i] = 0;
+        }
+        
         
         // ----Ask the user if they want to play again----
         printf("\nDo you want to play again? (y/n): ");
