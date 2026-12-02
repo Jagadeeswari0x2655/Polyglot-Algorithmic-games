@@ -23,32 +23,29 @@ int easy_AI(){
 
 //----medium ai function----
 int medium_AI(){
-    int i,pos;
-    for(i=1;i<10;i++){
+    int pos;
+    for(int i=1;i<10;i++){
         if(used[i]==0){
             change_grid_symbol(i,p2Mark);
             if(check_win()){
                 pos=i;
                 change_grid_number(i);
-                break;
+                return pos;
             }
             change_grid_number(i);
         }
     }
-    if(i==10){
-        pos=easy_AI();
-    }
-    return pos;
+    return easy_AI();
 }
 
 //----play_game function----
 //----mode: 1 = P v P, 2 = P v AI(easy), 3 = P v AI(Medium), 4 = P v AI(Hard)----
 //----firstTurn: 1 = Player 1 (User) goes first, 2 = Player 2 (AI) goes first----
-int play_game(char p1Mark, char p2Mark, int mode, int firstTurn) {
-    int count = 1; 
+int play_game(char p1Mark, char p2Mark, int mode, int firstTurn, int humanPlayer) {
+    int count = 1;
     int pos;
     int win = 0;
-    int currentTurn = firstTurn; // Tracks whose turn it is (1 or 2)
+    int currentTurn = firstTurn; //----Tracks whose turn it is (1 or 2)----
 
     if (mode != 1) {
         srand(time(NULL)); 
@@ -56,63 +53,40 @@ int play_game(char p1Mark, char p2Mark, int mode, int firstTurn) {
    
     while (count <= 9) {
         print_grid();
-
-        if (currentTurn == 1) {
-            //---- Player 1 (User) Turn ----
-            printf("Enter the position for Player 1 (%c): ", p1Mark);
+        int currentMark = (currentTurn == 1) ? p1Mark : p2Mark;
+        if (mode == 1 || currentTurn == humanPlayer) {
+            printf("Enter the position for Player %d (%c): ", currentTurn, currentMark);
             scanf("%d", &pos);
-            
             while (pos < 1 || pos > 9 || used[pos] == 1) {
                 printf("Position already occupied or invalid! Enter another number: ");
                 scanf("%d", &pos);
             }
-            used[pos] = 1;
-            change_grid_symbol(pos, p1Mark);
-            
-            win = check_win();
-            if (win) {
-                print_grid();
-                return 1; // ----Player 1 wins----
-            }
-            currentTurn = 2; // ----Switch turn to Player 2 / AI----
-
         } else {
-            // --- Player 2 OR AI Turn ---
-            if (mode == 1) {
-                printf("Enter the position for Player 2 (%c): ", p2Mark);
-                scanf("%d", &pos);
-                while (pos < 1 || pos > 9 || used[pos] == 1) {
-                    printf("Position already occupied or invalid! Enter another number: ");
-                    scanf("%d", &pos);
-                }
+            if (mode == 2) {
+                pos = easy_AI();
+            } else if (mode == 3) {
+                pos = medium_AI(currentMark);
             } else {
-                if (mode==2){
-                    pos=easy_AI();
-                }
-                else if(mode==3){
-                    pos=medium_AI();
-                }else {
-                    
-                }
-                printf("AI (%c) chose position: %d\n", p2Mark, pos);
+                pos = easy_AI(); //----Hard mode is not implemented yet----
             }
-
-            used[pos] = 1;
-            change_grid_symbol(pos, p2Mark);
-            
-            win = check_win();
-            if (win) {
-                print_grid();
-                return 2; // ----Player 2 or AI wins----
-            }
-            currentTurn = 1; // ----Switch turn back to Player 1----
+            printf("AI (%c) chose position: %d\n", currentMark, pos);
         }
+
+        used[pos] = 1;
+        change_grid_symbol(pos, currentMark);
+
+        win = check_win();
+        if (win) {
+            print_grid();
+            return currentTurn; // ----Return the winning player number----
+        }
+        currentTurn = (currentTurn == 1) ? 2 : 1;
 
         count++;
     }
 
     print_grid();
-    return 0; // Draw
+    return 0; //----Draw----
 }
 
 //----function to change the value in  grid to number(1-9)----
