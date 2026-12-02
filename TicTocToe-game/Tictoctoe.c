@@ -314,7 +314,12 @@ void start_tictoctoe(void)
         for (int i = 0; i < 10; i++) {
             used[i] = 0;
         }
-        
+        /*int result = play_game(p1Mark, p2Mark, mode, 1, userTurn);
+        if (result == 0) {
+            printf("It's a draw!\n");
+        } else {
+            printf("Player %d wins!\n", result);
+        }*/
         
         // ----Ask the user if they want to play again----
         printf("\nDo you want to play again? (y/n): ");
