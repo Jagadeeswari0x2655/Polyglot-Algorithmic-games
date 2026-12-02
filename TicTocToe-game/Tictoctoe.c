@@ -12,6 +12,35 @@ char grid[3][3]={
 };
 int used[10]={0};
 
+//----easy ai function----
+int easy_AI(){
+    int pos;
+    do {
+            pos = (rand() % 9) + 1;
+    } while (used[pos] == 1);
+    return pos;
+}
+
+//----medium ai function----
+int medium_AI(){
+    int i,pos;
+    for(i=1;i<10;i++){
+        if(used[i]==0){
+            change_grid_symbol(i,p2Mark);
+            if(check_win()){
+                pos=i;
+                change_grid_number(i);
+                break;
+            }
+            change_grid_number(i);
+        }
+    }
+    if(i==10){
+        pos=easy_AI();
+    }
+    return pos;
+}
+
 //----play_game function----
 //----mode: 1 = P v P, 2 = P v AI(easy), 3 = P v AI(Medium), 4 = P v AI(Hard)----
 //----firstTurn: 1 = Player 1 (User) goes first, 2 = Player 2 (AI) goes first----
@@ -38,7 +67,7 @@ int play_game(char p1Mark, char p2Mark, int mode, int firstTurn) {
                 scanf("%d", &pos);
             }
             used[pos] = 1;
-            change_grid(pos, p1Mark);
+            change_grid_symbol(pos, p1Mark);
             
             win = check_win();
             if (win) {
@@ -58,20 +87,18 @@ int play_game(char p1Mark, char p2Mark, int mode, int firstTurn) {
                 }
             } else {
                 if (mode==2){
-                    do {
-                        pos = (rand() % 9) + 1;
-                    } while (used[pos] == 1);
-                    printf("AI (%c) chose position: %d\n", p2Mark, pos);
+                    pos=easy_AI();
                 }
                 else if(mode==3){
-                    
+                    pos=medium_AI();
                 }else {
                     
                 }
+                printf("AI (%c) chose position: %d\n", p2Mark, pos);
             }
 
             used[pos] = 1;
-            change_grid(pos, p2Mark);
+            change_grid_symbol(pos, p2Mark);
             
             win = check_win();
             if (win) {
@@ -88,9 +115,23 @@ int play_game(char p1Mark, char p2Mark, int mode, int firstTurn) {
     return 0; // Draw
 }
 
+//----function to change the value in  grid to number(1-9)----
+void change_grid_number(int choice){
+    switch(choice){
+        case 1: grid[0][0] = 1; break;
+        case 2: grid[0][1] = 2; break;
+        case 3: grid[0][2] = 3; break;
+        case 4: grid[1][0] = 4; break;
+        case 5: grid[1][1] = 5; break;
+        case 6: grid[1][2] = 6; break;
+        case 7: grid[2][0] = 7; break;
+        case 8: grid[2][1] = 8; break;
+        case 9: grid[2][2] = 9; break;
+    }
+}
 
-//----function to change the value in grid----
-void change_grid(int choice,char symbol){
+//----function to change the value in grid to symbol----
+void change_grid_symbol(int choice,char symbol){
     switch(choice){
         case 1: grid[0][0] = symbol; break;
         case 2: grid[0][1] = symbol; break;
