@@ -22,11 +22,11 @@ int easy_AI(){
 }
 
 //----medium ai function----
-int medium_AI(){
+int medium_AI(currentMark){
     int pos;
     for(int i=1;i<10;i++){
         if(used[i]==0){
-            change_grid_symbol(i,p2Mark);
+            change_grid_symbol(i,currentMark);
             if(check_win()){
                 pos=i;
                 change_grid_number(i);
