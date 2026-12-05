@@ -29,7 +29,7 @@ public class Padlock{
   
   Scanner scanner = new Scanner(System.in);
   
-  //----Function as start_padlock function to start game----
+  //----Function as padlock function to start game----
   public Padlock(){
       
       char replayChoice;// ----Variable to store 'y' or 'n' to ask user they want to play again----
