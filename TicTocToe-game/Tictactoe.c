@@ -23,10 +23,23 @@ int easy_AI(){
 
 //----medium ai function----
 int medium_AI(currentMark){
+    int currentmark=currentMark;
     int pos;
     for(int i=1;i<10;i++){
         if(used[i]==0){
-            change_grid_symbol(i,currentMark);
+            change_grid_symbol(i,currentmark);
+            if(check_win()){
+                pos=i;
+                change_grid_number(i);
+                return pos;
+            }
+            change_grid_number(i);
+        }
+    }
+    currentmark = (currentMark == 'X') ? 'O' : 'X';
+    for(int i=1;i<10;i++){
+        if(used[i]==0){
+            change_grid_symbol(i,currentmark);
             if(check_win()){
                 pos=i;
                 change_grid_number(i);
