@@ -153,6 +153,61 @@ int check_win(){
     return 0;  
 }
 
+// ---- Print win, loss, or draw for Tic-Tac-Toe ----
+// result: 1 = Player 1 (or Human) Wins
+// 2 = Player 2 (or AI) Wins
+// 0 = Draw
+void win_or_loss(int mode, int result, char winner_symbol) {
+    printf("\n");
+    if (mode == 1) {
+    // ============== PLAYER 1 VS PLAYER 2 MODE ==============
+        if (result == 1) {
+            printf("\n");
+            printf(" 🎉 CONGRATULATIONS! 3 IN A ROW! 🎉\n");
+            printf(" 🏆🏆🏆 PLAYER 1 WINS THE GAME 🏆🏆🏆 \n");
+            printf("\n");
+            printf(" Player 1 (%c) dominated the board! ❌⭕\n", winner_symbol);
+            printf("\n\n");
+        } else if (result == 2) {
+            printf("\n");
+            printf(" 🎉 CONGRATULATIONS! 3 IN A ROW! 🎉\n");
+            printf(" 🏆🏆🏆 PLAYER 2 WINS THE GAME 🏆🏆🏆 \n");
+            printf("\n");
+            printf(" Player 2 (%c) dominated the board! ❌⭕\n", winner_symbol);
+            printf("\n\n");
+        } else {
+            printf("\n");
+            printf(" 🤝 IT'S A DRAW! BOARD FULL 🤝\n");
+            printf("\n");
+            printf(" Both Player 1 and Player 2 played well! ⚖️\n");
+            printf("==============================================\n\n");
+        }
+    } else {
+    // ================= PLAYER VS AI MODE =================
+        if (result == 1) {
+            printf("\n");
+            printf(" 🎉 CONGRATULATIONS! 3 IN A ROW! 🎉\n");
+            printf(" 🏆🏆🏆 YOU WIN THE GAME 🏆🏆🏆 \n");
+            printf("\n");
+            printf(" You (%c) defeated the AI! ❌⭕\n", winner_symbol);
+            printf("\n\n");
+        } else if (result == 2) {
+            printf("\n");
+            printf(" ❌❌ GAME OVER! AI WINS THE GAME ❌❌\n");
+            printf("\n");
+            printf(" The AI (%c) got 3 in a row! 🤖\n", winner_symbol);
+            printf(" Better luck next time! 📉\n");
+            printf("\n\n");
+        } else {
+            printf("\n");
+            printf(" 🤝 IT'S A DRAW! BOARD FULL 🤝\n");
+            printf("\n");
+            printf(" Neither you nor the AI won. Well played! ⚖️\n");
+            printf("==============================================\n\n");
+        }
+    }
+}
+
 void print_grid(){
     for(int i=0;i<3;i++){
         for(int j=0;j<3;j++){
