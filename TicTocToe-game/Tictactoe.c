@@ -224,7 +224,7 @@ void print_grid(){
     }
 }
 
-void printInstructions(int mode, int userTurn, char p1Mark, char p2Mark) {
+void printInstructions(int mode, int userTurn) {
     printf("\n+-----------------------------------------+\n");
     printf("|           📜 HOW TO PLAY                |\n");
     printf("+-----------------------------------------+\n");
