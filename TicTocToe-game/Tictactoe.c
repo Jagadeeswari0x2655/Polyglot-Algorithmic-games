@@ -11,19 +11,20 @@ char grid[3][3]={
     {'7','8','9'}
 };
 int used[10]={0};
+char p1Mark,p2Mark;//----Variable to store mark for player1 and player2----
 
 //----easy ai function----
 int easy_AI(){
     int pos;
     do {
-            pos = (rand() % 9) + 1;
+        pos = (rand() % 9) + 1;
     } while (used[pos] == 1);
     return pos;
 }
 
 //----medium ai function----
-int medium_AI(int currentMark){
-    int currentmark=currentMark;
+int medium_AI(char currentMark){
+    char currentmark=currentMark;
     int pos;
     for(int i=1;i<10;i++){
         if(used[i]==0){
@@ -53,12 +54,11 @@ int medium_AI(int currentMark){
 
 //----play_game function----
 //----mode: 1 = P v P, 2 = P v AI(easy), 3 = P v AI(Medium), 4 = P v AI(Hard)----
-//----firstTurn: 1 = Player 1 (User) goes first, 2 = Player 2 (AI) goes first----
-int play_game(char p1Mark, char p2Mark, int mode, int firstTurn, int humanPlayer) {
+//----userturn: 1 = Player 1 (User) goes first, 2 = Player 2 (AI) goes first----
+int play_game(int mode, int userturn) {
     int count = 1;
     int pos;
-    int win = 0;
-    int currentTurn = firstTurn; //----Tracks whose turn it is (1 or 2)----
+    int currentTurn = 1; //----Tracks whose turn it is (1 or 2)----
 
     if (mode != 1) {
         srand(time(NULL)); 
@@ -66,8 +66,8 @@ int play_game(char p1Mark, char p2Mark, int mode, int firstTurn, int humanPlayer
    
     while (count <= 9) {
         print_grid();
-        int currentMark = (currentTurn == 1) ? p1Mark : p2Mark;
-        if (mode == 1 || currentTurn == humanPlayer) {
+        char currentMark = (currentTurn == 1) ? p1Mark : p2Mark;
+        if (mode == 1 || currentTurn == userturn) {
             printf("Enter the position for Player %d (%c): ", currentTurn, currentMark);
             scanf("%d", &pos);
             while (pos < 1 || pos > 9 || used[pos] == 1) {
@@ -80,7 +80,7 @@ int play_game(char p1Mark, char p2Mark, int mode, int firstTurn, int humanPlayer
             } else if (mode == 3) {
                 pos = medium_AI(currentMark);
             } else {
-                pos = easy_AI(); //----Hard mode is not implemented yet----
+                print("this hard mode not implemented yet"); //----Hard mode is not implemented yet----
             }
             printf("AI (%c) chose position: %d\n", currentMark, pos);
         }
@@ -88,8 +88,7 @@ int play_game(char p1Mark, char p2Mark, int mode, int firstTurn, int humanPlayer
         used[pos] = 1;
         change_grid_symbol(pos, currentMark);
 
-        win = check_win();
-        if (win) {
+        if (check_win()) {
             print_grid();
             return currentTurn; // ----Return the winning player number----
         }
@@ -278,8 +277,7 @@ void start_tictoctoe(void)
     int mode;//----Variable to store mode of the game----
     int userTurn = 1; //----Default: Player 1 is human----
     char userMark, aiMark;
-
-    char p1Mark, p2Mark;//----Variable to store mark for player1 and player2----
+    char c;
     
     // ----OUTER LOOP: Controls the entire game session----
     do{
@@ -324,15 +322,13 @@ void start_tictoctoe(void)
         if (mode == 1) {
                 do {
                     printf("Player 1, choose your mark (X or O): ");
-                    scanf(" %c", &p1Mark);
-                    while (getchar() != '\n'); // ----Clear extra input buffer----
-                    p1Mark = toupper(p1Mark);
-        
-                    if (p1Mark != 'X' && p1Mark != 'O') {
+                    scanf(" %c", &c);
+                    while (getchar() != '\n'); // ----Clear extra input buffer---- 
+                    if (c!= 'X' && c!= 'O') {
                         printf("Invalid input! Please enter X or O.\n");
                      }
-                } while (p1Mark != 'X' && p1Mark != 'O');
-
+                } while (c != 'X' && c != 'O');
+                p1Mark=c;
                 p2Mark = (p1Mark == 'X') ? 'O' : 'X';
 
         } else {
@@ -371,7 +367,7 @@ void start_tictoctoe(void)
         }
 
         //----print instructions----
-        printInstructions(mode, userTurn, p1Mark, p2Mark);
+        printInstructions(mode, userTurn);
 
         //----reset the board for a new game----
         for (int i = 0; i < 3; i++) {
@@ -382,10 +378,15 @@ void start_tictoctoe(void)
         for (int i = 0; i < 10; i++) {
             used[i] = 0;
         }
-        int result = play_game(p1Mark, p2Mark, mode, 1, userTurn);
-        char Mark;
-        Mark=(result==1) ? p1Mark : p2Mark;
-        win_or_loss(mode, result,Mark);
+        int result = play_game(mode,userTurn);
+        /*char Mark;
+        if(mode==1){
+            Mark=(result==1) ? p1Mark : p2Mark;
+        }else{
+            
+            result= (result==userturn)?1:2;
+        }
+        win_or_loss(mode, result,Mark); */
         
         // ----Ask the user if they want to play again----
         printf("\nDo you want to play again? (y/n): ");
