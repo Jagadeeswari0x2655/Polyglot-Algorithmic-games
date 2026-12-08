@@ -22,7 +22,7 @@ int easy_AI(){
 }
 
 //----medium ai function----
-int medium_AI(currentMark){
+int medium_AI(int currentMark){
     int currentmark=currentMark;
     int pos;
     for(int i=1;i<10;i++){
