@@ -80,7 +80,7 @@ int play_game(int mode, int userturn) {
             } else if (mode == 3) {
                 pos = medium_AI(currentMark);
             } else {
-                print("this hard mode not implemented yet"); //----Hard mode is not implemented yet----
+                printf("this hard mode not implemented yet"); //----Hard mode is not implemented yet----
             }
             printf("AI (%c) chose position: %d\n", currentMark, pos);
         }
