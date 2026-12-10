@@ -63,7 +63,54 @@ public class Tictactoe{
                   System.out.printf("%n[ERROR❌] '%d' is invalid! YOUR CHOICE is (1, 2, 3, or 4). Please try again.%n%n", mode);
               }
           } while (mode < 1 || mode > 4); // ----The loop repeats as long as the condition is TRUE----
-          
+
+          // ----Setup Players & Marks----
+          if (mode == 1) {
+                do {
+                    System.out.print("Player 1, choose your mark (X or O): ");
+                    String input = scanner.nextLine().trim();
+                    c = input.isEmpty() ? ' ' : input.charAt(0); // Safely grab first character
+                    if (c != 'X' && c != 'O') {
+                        System.out.println("Invalid input! Please enter X or O.");
+                    }
+                } while (c != 'X' && c != 'O');
+                p1Mark = c;
+                p2Mark = (p1Mark == 'X') ? 'O' : 'X';
+          } else {
+              // ----set the turn----
+              while (true) {
+                    System.out.print("Do you want to be Player 1 (moves 1st) or Player 2 (moves 2nd)? (1/2): ");
+                    if (scanner.hasNextInt()) {
+                        userTurn = scanner.nextInt();
+                        scanner.nextLine(); // ----Clear extra input buffer----
+                        if (userTurn == 1 || userTurn == 2) {
+                              break;
+                        }
+                    } else {
+                        scanner.nextLine(); // ----Clear invalid text input from buffer----
+                    }
+                    System.out.println("Invalid input! Please enter 1 or 2.");
+              }
+              // ----set the usermark----
+              do {
+                    System.out.print("Choose your mark (X or O): ");
+                    String input = scanner.nextLine().trim();
+                    userMark = input.isEmpty() ? ' ' : Character.toUpperCase(input.charAt(0));
+
+                    if (userMark != 'X' && userMark != 'O') {
+                        System.out.println("Invalid input! Please enter X or O.");
+                    }
+              } while (userMark != 'X' && userMark != 'O');
+              aiMark = (userMark == 'X') ? 'O' : 'X';
+              // ----Assign marks to Player 1 and Player 2 slots based on user's turn choice----
+              if (userTurn == 1) {
+                  p1Mark = userMark;
+                  p2Mark = aiMark;
+              } else {
+                  p1Mark = aiMark;
+                  p2Mark = userMark;
+              }
+          }
           // ----Ask the user if they want to play again----
           System.out.println("\nDo you want to play again? (y/n): ");
         
