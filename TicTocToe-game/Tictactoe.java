@@ -123,4 +123,50 @@ public class Tictactoe{
       System.out.println("Thank you for playing the Padlock Game! Goodbye👋.");
       System.out.println();
     }
+
+    //----function to print instructions----
+    public void printInstructions(int mode, int userTurn) {
+        System.out.println("\n+-----------------------------------------+");
+        System.out.println("| 📜 HOW TO PLAY |");
+        System.out.println("+-----------------------------------------+");
+
+        // 1. Dynamic Matchup & Symbol Info
+        if (mode == 1) {
+            System.out.println("• MODE: Player vs. Player (Local)");
+            System.out.printf("• MARKS: Player 1 is [%c] | Player 2 is [%c]%n", p1Mark, p2Mark);
+        } else {
+            String difficulty = (mode == 2) ? "Easy 🌱" : (mode == 3) ? "Medium ⚡" : "Hard 🧠";
+            System.out.printf("• MODE: Player vs. AI (%s)%n", difficulty);
+            if (userTurn == 1) {
+                System.out.printf("• PLAYER 1 (Moves 1st): You [%c]%n", p1Mark);
+                System.out.printf("• PLAYER 2 (Moves 2nd): AI [%c]%n", p2Mark);
+            } else {
+                System.out.printf("• PLAYER 1 (Moves 1st): AI [%c]%n", p1Mark);
+                System.out.printf("• PLAYER 2 (Moves 2nd): You [%c]%n", p2Mark);
+            }
+        }
+
+        // 2. Core Rules & Input Guide
+        System.out.println("• GOAL: Get 3 of your marks in a row");
+        System.out.println(" (horizontal, vertical, or diagonal).");
+        System.out.println("• CONTROLS: Enter a number (1-9) to place");
+        System.out.println(" your mark on an empty square:\n");
+
+        // 3. Numbered Reference Grid
+        System.out.println(" 1 | 2 | 3 ");
+        System.out.println(" ---+---+---");
+        System.out.println(" 4 | 5 | 6 ");
+        System.out.println(" ---+---+---");
+        System.out.println(" 7 | 8 | 9 \n");
+
+        // 4. Mode-Specific Tip
+        if (mode == 2) {
+            System.out.println("• TIP: Easy AI makes random moves.");
+        } else if (mode == 3) {
+            System.out.println("• TIP: Medium AI will block your wins!");
+        } else if (mode == 4) {
+            System.out.println("• TIP: Hard AI plays optimally. Good luck!");
+        }
+        System.out.println("+-----------------------------------------+\n");
+    }
 }
