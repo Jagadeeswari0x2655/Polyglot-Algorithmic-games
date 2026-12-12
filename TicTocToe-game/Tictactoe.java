@@ -169,4 +169,32 @@ public class Tictactoe{
         }
         System.out.println("+-----------------------------------------+\n");
     }
+    
+    //----printgrid functions----
+    public static void printGrid(char[][] grid) {
+        final String CYAN_BOLD = "\033[1;36m";
+        final String YELLOW_BOLD = "\033[1;33m";
+        final String WHITE = "\033[0;37m";
+        final String RESET = "\033[0m";
+
+        for (int i = 0; i < 3; i++) {
+          for (int j = 0; j < 3; j++) {
+              if (grid[i][j] == 'X') {
+                  System.out.printf("%s%c%s", CYAN_BOLD, grid[i][j], RESET);
+              } else if (grid[i][j] == 'O') {
+                  System.out.printf("%s%c%s", YELLOW_BOLD, grid[i][j], RESET);
+              } else {
+                  System.out.printf("%s%c%s", WHITE, grid[i][j], RESET);
+              }
+
+              if (j < 2) {
+                  System.out.print("|"); // Vertical divider between columns
+              }
+          }
+          System.out.println(); // Move to the next row
+          if (i < 2) {
+              System.out.println("---+---+---"); // Horizontal divider between rows
+          }
+        }
+     }
 }
