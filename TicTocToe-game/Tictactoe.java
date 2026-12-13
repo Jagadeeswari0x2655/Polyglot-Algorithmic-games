@@ -19,7 +19,7 @@ public class Tictactoe{
   Scanner scanner = new Scanner(System.in);
   
   //----Function as Tictactoe function to start game----
-  public Tictactoe(){
+  public void Tictactoe(){
       
       char replayChoice;// ----Variable to store 'y' or 'n' to ask user they want to play again----
       int mode;//----Variable to store mode of the game----
@@ -171,7 +171,7 @@ public class Tictactoe{
     }
     
     //----printgrid functions----
-    public static void printGrid(char[][] grid) {
+    public void printGrid() {
         final String CYAN_BOLD = "\033[1;36m";
         final String YELLOW_BOLD = "\033[1;33m";
         final String WHITE = "\033[0;37m";
@@ -197,4 +197,19 @@ public class Tictactoe{
           }
         }
      }
+  
+     // Method to change the value in grid to number (1-9)
+     public void changeGridNumber(int choice) {
+        switch (choice) {
+          case 1: grid[0][0] = '1'; break;
+          case 2: grid[0][1] = '2'; break;
+          case 3: grid[0][2] = '3'; break;
+          case 4: grid[1][0] = '4'; break;
+          case 5: grid[1][1] = '5'; break;
+          case 6: grid[1][2] = '6'; break;
+          case 7: grid[2][0] = '7'; break;
+          case 8: grid[2][1] = '8'; break;
+          case 9: grid[2][2] = '9'; break;
+        }
+    }
 }
