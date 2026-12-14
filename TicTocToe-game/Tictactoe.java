@@ -212,4 +212,18 @@ public class Tictactoe{
           case 9: grid[2][2] = '9'; break;
         }
     }
+    // Method to change the value in grid to symbol
+    public void changeGridSymbol(int choice, char symbol) {
+      switch (choice) {
+        case 1: grid[0][0] = symbol; break;
+        case 2: grid[0][1] = symbol; break;
+        case 3: grid[0][2] = symbol; break;
+        case 4: grid[1][0] = symbol; break;
+        case 5: grid[1][1] = symbol; break;
+        case 6: grid[1][2] = symbol; break;
+        case 7: grid[2][0] = symbol; break;
+        case 8: grid[2][1] = symbol; break;
+        case 9: grid[2][2] = symbol; break;
+      }
+    }
 }
