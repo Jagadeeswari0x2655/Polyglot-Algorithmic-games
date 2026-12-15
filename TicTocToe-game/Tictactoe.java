@@ -6,13 +6,13 @@ public class Tictactoe{
   
   Scanner scanner = new Scanner(System.in);
   //----all global used data in one class----
-      public static char[][] grid = {
-            {'1', '2', '3'},
-            {'4', '5', '6'},
-            {'7', '8', '9'}
-      };
-      public static int[] used = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-      public static char p1Mark,p2Mark;//----Variable to store mark for player1 and player2----
+  public static char[][] grid = {
+      {'1', '2', '3'},
+      {'4', '5', '6'},
+      {'7', '8', '9'}
+  };
+  public static int[] used = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+  public static char p1Mark,p2Mark;//----Variable to store mark for player1 and player2----
   
   //----Function as Tictactoe function to start game----
   public void Tictactoe(){
