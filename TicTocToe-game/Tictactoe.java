@@ -1,25 +1,22 @@
 package Tictactoe;
 import java.util.*;
 
-//----all global used data in one class----
-public class global_data {
-  public static char[][] grid = {
-        {'1', '2', '3'},
-        {'4', '5', '6'},
-        {'7', '8', '9'}
-    };
-    public static int[] used = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-    public static char p1Mark,p2Mark;//----Variable to store mark for player1 and player2----
-}
-
-
 //----class to entire Tictactoe game----
 public class Tictactoe{
   
   Scanner scanner = new Scanner(System.in);
+  //----all global used data in one class----
+      public static char[][] grid = {
+            {'1', '2', '3'},
+            {'4', '5', '6'},
+            {'7', '8', '9'}
+      };
+      public static int[] used = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+      public static char p1Mark,p2Mark;//----Variable to store mark for player1 and player2----
   
   //----Function as Tictactoe function to start game----
   public void Tictactoe(){
+      
       
       char replayChoice;// ----Variable to store 'y' or 'n' to ask user they want to play again----
       int mode;//----Variable to store mode of the game----
@@ -125,7 +122,7 @@ public class Tictactoe{
     }
 
     //----function to print instructions----
-    public void printInstructions(int mode, int userTurn) {
+    private void printInstructions(int mode, int userTurn) {
         System.out.println("\n+-----------------------------------------+");
         System.out.println("| 📜 HOW TO PLAY |");
         System.out.println("+-----------------------------------------+");
@@ -171,7 +168,7 @@ public class Tictactoe{
     }
     
     //----printgrid functions----
-    public void printGrid() {
+    private void printGrid() {
         final String CYAN_BOLD = "\033[1;36m";
         final String YELLOW_BOLD = "\033[1;33m";
         final String WHITE = "\033[0;37m";
@@ -199,7 +196,7 @@ public class Tictactoe{
      }
   
      // Method to change the value in grid to number (1-9)
-     public void changeGridNumber(int choice) {
+     private void changeGridNumber(int choice) {
         switch (choice) {
           case 1: grid[0][0] = '1'; break;
           case 2: grid[0][1] = '2'; break;
@@ -213,7 +210,7 @@ public class Tictactoe{
         }
     }
     // Method to change the value in grid to symbol
-    public void changeGridSymbol(int choice, char symbol) {
+    private void changeGridSymbol(int choice, char symbol) {
       switch (choice) {
         case 1: grid[0][0] = symbol; break;
         case 2: grid[0][1] = symbol; break;
