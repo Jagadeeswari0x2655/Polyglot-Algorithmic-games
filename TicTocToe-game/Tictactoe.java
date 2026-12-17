@@ -197,18 +197,11 @@ public class Tictactoe{
   
      // Method to change the value in grid to number (1-9)
      private void changeGridNumber(int choice) {
-        switch (choice) {
-          case 1: grid[0][0] = '1'; break;
-          case 2: grid[0][1] = '2'; break;
-          case 3: grid[0][2] = '3'; break;
-          case 4: grid[1][0] = '4'; break;
-          case 5: grid[1][1] = '5'; break;
-          case 6: grid[1][2] = '6'; break;
-          case 7: grid[2][0] = '7'; break;
-          case 8: grid[2][1] = '8'; break;
-          case 9: grid[2][2] = '9'; break;
+        if (choice >= 1 && choice <= 9) {
+            grid[(choice - 1) / 3][(choice - 1) % 3] = (char) ('0' + choice);
         }
     }
+    
     // Method to change the value in grid to symbol
     private void changeGridSymbol(int choice, char symbol) {
         if (choice >= 1 && choice <= 9) {
