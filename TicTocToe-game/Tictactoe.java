@@ -31,7 +31,7 @@ public class Tictactoe{
           System.out.println("       ❌⭕ Tic-Tac-Toe");
           System.out.println("=================================");
       
-         // 1. Display Game Mode Menu 
+         // ----1. Display Game Mode Menu----
           System.out.println("+-----------------------------------------+");
           System.out.println("|   ❌⭕TIC-TAC-TOE: SELECT GAME MODE     |");
           System.out.println("+-----------------------------------------+");
@@ -127,7 +127,7 @@ public class Tictactoe{
         System.out.println("| 📜 HOW TO PLAY |");
         System.out.println("+-----------------------------------------+");
 
-        // 1. Dynamic Matchup & Symbol Info
+        // ----1. Dynamic Matchup & Symbol Info----
         if (mode == 1) {
             System.out.println("• MODE: Player vs. Player (Local)");
             System.out.printf("• MARKS: Player 1 is [%c] | Player 2 is [%c]%n", p1Mark, p2Mark);
@@ -143,20 +143,20 @@ public class Tictactoe{
             }
         }
 
-        // 2. Core Rules & Input Guide
+        // ----2. Core Rules & Input Guide----
         System.out.println("• GOAL: Get 3 of your marks in a row");
         System.out.println(" (horizontal, vertical, or diagonal).");
         System.out.println("• CONTROLS: Enter a number (1-9) to place");
         System.out.println(" your mark on an empty square:\n");
 
-        // 3. Numbered Reference Grid
+        // ----3. Numbered Reference Grid----
         System.out.println(" 1 | 2 | 3 ");
         System.out.println(" ---+---+---");
         System.out.println(" 4 | 5 | 6 ");
         System.out.println(" ---+---+---");
         System.out.println(" 7 | 8 | 9 \n");
 
-        // 4. Mode-Specific Tip
+        // ----4. Mode-Specific Tip----
         if (mode == 2) {
             System.out.println("• TIP: Easy AI makes random moves.");
         } else if (mode == 3) {
@@ -195,14 +195,14 @@ public class Tictactoe{
         }
      }
   
-     // Method to change the value in grid to number (1-9)
+     // ----Method to change the value in grid to number (1-9)----
      private void changeGridNumber(int choice) {
         if (choice >= 1 && choice <= 9) {
             grid[(choice - 1) / 3][(choice - 1) % 3] = (char) ('0' + choice);
         }
     }
     
-    // Method to change the value in grid to symbol
+    // ----Method to change the value in grid to symbol----
     private void changeGridSymbol(int choice, char symbol) {
         if (choice >= 1 && choice <= 9) {
           grid[(choice - 1) / 3][(choice - 1) % 3] = symbol;
